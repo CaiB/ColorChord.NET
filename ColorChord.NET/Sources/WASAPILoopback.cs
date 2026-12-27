@@ -20,6 +20,8 @@ using Vannatech.CoreAudio.Structures;
 
 namespace ColorChord.NET.Sources;
 
+// TODO: If another application (wrongfully) submits audio samples > 1.0 to WASAPI, this causes uncorrectable errors in the Gen2DFT
+
 public class WASAPILoopback : IAudioSource
 {
     private const CLSCTX CLSCTX_ALL = CLSCTX.CLSCTX_INPROC_SERVER | CLSCTX.CLSCTX_INPROC_HANDLER | CLSCTX.CLSCTX_LOCAL_SERVER | CLSCTX.CLSCTX_REMOTE_SERVER;

@@ -4,6 +4,7 @@ namespace ColorChord.NET.API
 {
     public static class Log
     {
+        // Note to self: https://learn.microsoft.com/en-us/dotnet/csharp/advanced-topics/performance/interpolated-string-handler
         public static bool EnableDebug { get; set; } = false;
 
         public static void Debug(string message)
