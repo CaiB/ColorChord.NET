@@ -540,8 +540,7 @@ public unsafe class DisplayD3D12 : IOutput, IThreadedInstance
         while (this.KeepGoing)
         {
             Win32API.WaitForSingleObjectEx(this.Native.SwapchainWaitHandle, 1000, true);
-            if (!this.KeepGoing) { break; }
-            while (this.DoLatencyReduction)
+            while (this.DoLatencyReduction && this.KeepGoing)
             {
                 DWMTimingInfo TimingInfo = new() { cbSize = (uint)sizeof(DWMTimingInfo) };
                 ThrowIfFailed(Win32API.DwmGetCompositionTimingInfo(0, ref TimingInfo));
@@ -562,6 +561,7 @@ public unsafe class DisplayD3D12 : IOutput, IThreadedInstance
                 //else { Console.WriteLine($"N {TimingInfo.qpcCompose} - {Margin} < {this.SourceForRenderDelay!.LastBufferArrivalTime} + {this.SourceForRenderDelay.BufferPeriodTimerTicks} (now {QPC})"); }
                 break;
             }
+            if (!this.KeepGoing) { break; }
             Update();
             Render();
         }
